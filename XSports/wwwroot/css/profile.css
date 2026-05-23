@@ -1,0 +1,210 @@
+/* =========================
+   PROFILE - Estilos da página de perfil
+   Comentários em português seguindo o padrão do projeto
+========================= */
+
+:root {
+    --primary: #8931ac;
+    --primary-dark: #742791;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e5e7eb;
+}
+
+.profile-page {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: linear-gradient(180deg, rgba(243, 244, 246, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--card);
+    border-radius: 28px;
+    padding: 36px 32px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(145, 84, 240, 0.08);
+}
+
+.profile-header h1 {
+    color: var(--text);
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+}
+
+.profile-header p {
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.profile-message {
+    background: #ecfdf5;
+    border: 1px solid #d1fae5;
+    color: #166534;
+    padding: 14px 16px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.profile-field {
+    margin-bottom: 18px;
+}
+
+.profile-field label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.profile-field input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid #000;
+    background: #fbfbfd;
+    font-size: 1rem;
+    color: var(--text);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-field input[readonly] {
+    background: #f8fafc;
+}
+
+.profile-field input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(137, 49, 172, 0.12);
+}
+
+.profile-field span {
+    display: block;
+    color: #dc2626;
+    margin-top: 6px;
+    font-size: 0.92rem;
+}
+
+.field-help {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.profile-button {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--primary);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.profile-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.profile-logout-form {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+}
+
+.profile-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.profile-logout-button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .profile-page {
+        min-height: calc(100vh - 56px);
+        padding: 28px 16px;
+    }
+
+    .profile-card {
+        padding: 28px 24px;
+        border-radius: 22px;
+    }
+
+    .profile-header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Back link styling */
+.profile-back {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Navbar back button for mobile (injected via Layout section) */
+.nav-back-button {
+    display: none;
+    margin-left: 12px;
+    color: var(--text);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .nav-back-button {
+        display: inline-block;
+    }
+    /* move logout button inside bottom area on small screens */
+    .profile-logout-form {
+        right: 12px;
+        bottom: 12px;
+    }
+    .profile-back { display: none; }
+}
+
+/* hide the fixed logout on small screens and style the in-card mobile logout */
+@media (max-width: 768px) {
+    .profile-logout-form {
+        display: none;
+    }
+
+    .profile-logout-mobile {
+        display: block;
+    }
+}
+
+/* ÍCONES MENU */
+.icon-menu {
+    width: 25px;
+    height: 25px;
+    margin-right: 10px;
+    vertical-align: middle;
+}

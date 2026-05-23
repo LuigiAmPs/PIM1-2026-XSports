@@ -1,0 +1,85 @@
+﻿@model XSports.Models.Movimentacao
+
+@{
+    ViewData["Title"] = "Movimentação";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- ÍCONE -->
+    <link rel="icon"
+          href="/imagens/icons/recarregar.png" />
+
+    <title>Registrar Movimentação</title>
+
+    <link rel="stylesheet"
+          href="/css/createMovimentacao.css" />
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Registrar Movimentação</h1>
+
+            <form method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <!-- PRODUTO -->
+                <label asp-for="IdProduto"></label>
+                <select asp-for="IdProduto"
+                        asp-items="ViewBag.Produtos"
+                        required>
+                    <option value="">Selecione um produto</option>
+                </select>
+
+                <!-- TIPO DE MOVIMENTAÇÃO -->
+                <label asp-for="Tipo"></label>
+                <select asp-for="Tipo" required>
+                    <option value="">Selecione o tipo</option>
+                    <option value="Venda">Venda</option>
+                    <option value="Troca">Troca</option>
+                </select>
+
+                <!-- QUANTIDADE -->
+                <label>Quantidade</label>
+
+                <input asp-for="Quantidade"
+                       type="number"
+                       min="1"
+                       required />
+
+                <!-- BOTÃO -->
+                <button type="submit">
+                    Registrar movimentação
+                </button>
+
+            </form>
+
+            <a href="/Movimentacoes">
+
+                Ver movimentações
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

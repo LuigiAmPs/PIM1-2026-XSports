@@ -1,0 +1,112 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    background: #f1f5f9;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #0f172a;
+    color: white;
+    padding: 25px;
+    position: fixed;
+}
+
+    .sidebar h2 {
+        font-size: 35px;
+        margin-top: 40px;
+    }
+
+    .sidebar a {
+        display: block;
+        color: #cbd5e1;
+        text-decoration: none;
+        margin: 15px 0;
+        font-size: 18px;
+        padding: 10px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+        .sidebar a:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+.icon-menu {
+    width: 20px;
+    margin-right: 8px;
+}
+
+/* CONTEÚDO */
+.content {
+    margin-left: 260px;
+    width: 100%;
+    padding: 40px;
+}
+
+/* TOPO */
+.topo-movimentacoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 38px;
+    color: #0f172a;
+}
+
+/* BOTÃO */
+.btn-adicionar {
+    background: #8931ac;
+    color: white;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+    .btn-adicionar:hover {
+        background: #742791;
+    }
+
+/* TABELA */
+.table-container {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #8931ac;
+    color: white;
+    padding: 16px;
+    text-align: left;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background: #f8fafc;
+}

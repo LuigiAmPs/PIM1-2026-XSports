@@ -1,0 +1,91 @@
+﻿@model XSports.Models.Produto
+
+@{
+    ViewData["Title"] = "Adicionar Produto";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adicionar Produto - XSports</title>
+
+    <link rel="stylesheet" href="/css/create.css" />
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>XSports</h2>
+
+        <a href="/Home">Home</a>
+        <a href="/Produtos">Produtos</a>
+
+    </div>
+
+    <!-- CONTEÚDO -->
+
+    <div class="content">
+
+        <div class="form-card">
+
+            <h1>Adicionar Produto</h1>
+
+            <p class="subtitulo">
+                Preencha os dados do produto abaixo
+            </p>
+
+            <form method="post" enctype="multipart/form-data">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <!-- NOME -->
+
+                <label>Nome</label>
+                <input type="text" name="Nome" placeholder="Ex: Tênis Nike" />
+
+                <!-- MARCA -->
+
+                <label>Marca</label>
+                <input type="text" name="Marca" placeholder="Ex: Nike" />
+
+                <!-- CATEGORIA -->
+
+                <label>Categoria</label>
+                <input type="text" name="Categoria" placeholder="Ex: Esportivo" />
+
+                <!-- IMAGEM -->
+
+                <label>Imagem</label>
+                <input type="file" name="ImagemArquivo" required />
+
+                <!-- QUANTIDADE -->
+
+                <label>Quantidade</label>
+                <input type="number" name="Quantidade" placeholder="Ex: 10" />
+
+                <!-- BOTÃO -->
+
+                <button type="submit">
+                    Salvar Produto
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

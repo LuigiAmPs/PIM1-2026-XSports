@@ -1,0 +1,94 @@
+@model XSports.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Perfil";
+    ViewData["HideNav"] = true; /* Oculta a lista de navegação do layout nesta página */
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+}
+
+
+<!-- BOTÃO VOLTAR (DESKTOP) -->
+<a href="/" class="btn-adicionar profile-back d-none d-md-inline">
+    <img src="/imagens/icons/pagina-inicial.png" class="icon-menu" /> Voltar para Home
+</a>
+<!-- PÁGINA DE PERFIL -->
+<!-- Card central com informações do usuário e formulário para atualizar e-mail/senha -->
+<div class="profile-page">
+    <div class="profile-card">
+
+        <!-- MENSAGEM DE FEEDBACK (TempData) -->
+        @if (TempData["ProfileMessage"] != null)
+        {
+            <div class="profile-message">@TempData["ProfileMessage"]</div>
+        }
+
+        <!-- FORMULÁRIO DE ATUALIZAÇÃO DE PERFIL -->
+        <form asp-action="Profile" method="post">
+            <input asp-for="IdUsuario" type="hidden" />
+
+            <!-- CAMPO NOME (APENAS LEITURA) -->
+            <div class="profile-field">
+                <label>Nome</label>
+                <input value="@Model.Nome" readonly />
+            </div>
+
+            <!-- CAMPO E-MAIL (EDITÁVEL) -->
+            <div class="profile-field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <!-- CAMPOS DE SENHA (OPCIONAL) -->
+            <div class="profile-field">
+                <label asp-for="NovaSenha"></label>
+                <input asp-for="NovaSenha" type="password" />
+                <span class="field-help">Deixe em branco para manter a senha atual.</span>
+            </div>
+
+            <div class="profile-field">
+                <label asp-for="ConfirmarSenha"></label>
+                <input asp-for="ConfirmarSenha" type="password" />
+                <span asp-validation-for="ConfirmarSenha"></span>
+            </div>
+
+            <!-- BOTÃO SALVAR ALTERAÇÕES -->
+            <button type="submit" class="profile-button">Salvar alterações</button>
+        </form>
+
+        <!-- BOTÃO DE LOGOUT DENTRO DO CARD (MOBILE) -->
+        <form asp-controller="Account" asp-action="Logout" method="post" class="d-md-none profile-logout-mobile">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn-adicionar w-100 mt-3">Sair</button>
+        </form>
+    </div>
+    <!-- BOTÃO DE LOGOUT FIXO (DESKTOP) -->
+    <form asp-controller="Account" asp-action="Logout" method="post" class="profile-logout-form">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="profile-logout-button">Sair</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+}
+
+<!-- BOTÃO VOLTAR PARA HOME (NAVBAR MOBILE) -->
+@section NavbarExtras {
+    <a href="/" class="btn-adicionar nav-back-button d-md-none"> <img src="/imagens/icons/pagina-inicial.png" class="icon-menu" /> Voltar para Home</a>
+}

@@ -1,0 +1,153 @@
+@model List<XSports.Models.Produto>
+
+@{
+    ViewData["Title"] = "Alertas";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/imagens/icons/notificacao.png" />
+    <title>XSports Alertas</title>
+    <link rel="stylesheet" href="/css/home.css" />
+    <style>
+        .content {
+            margin-left: 0 !important;
+            padding: 35px 35px 35px 20px !important;
+        }
+
+        .topbar-alertas {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 16px;
+        }
+
+        .alertas-back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            padding: 14px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .alertas-back-button:hover {
+            transform: translateY(-1px);
+        }
+
+        .alertas-search-bar {
+            max-width: 700px;
+            margin-bottom: 24px;
+        }
+
+        .header-with-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .logo-xsports {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: white;
+            padding: 6px;
+        }
+
+        @@media (max-width: 768px) {
+            .content {
+                padding: 20px 16px !important;
+            }
+
+            .alertas-back-button {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .alertas-search-bar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTEÚDO -->
+    <div class="content">
+
+        <!-- TOPO -->
+        <div class="topbar topbar-alertas">
+            <a href="/Home" class="alertas-back-button">
+                <img src="/imagens/icons/pagina-inicial.png" class="icon-menu" />
+                <span>Voltar para a Home</span>
+            </a>
+            <div class="topbar-right">
+                <a href="/Alertas" class="icon-box">
+                    <img src="/imagens/icons/notificacao.png" class="icon" />
+                </a>
+                <a href="/Account/GoToProfile" class="icon-box">
+                    <img src="/imagens/icons/usuario.png" class="icon" />
+                </a>
+            </div>
+        </div>
+
+        <form method="get" class="barra-pesquisa alertas-search-bar">
+            <input type="text" name="pesquisa" placeholder="Pesquisar alertas..." />
+            <button type="submit" class="busca">
+                <img src="/imagens/icons/lupa.png" class="icon" />
+            </button>
+        </form>
+
+        <div class="header header-with-logo">
+            <img src="/imagens/icons/notificacao.png" alt="XSports" class="logo-xsports" />
+            <h1>Produtos com estoque baixo</h1>
+        </div>
+
+        <div class="cards">
+            @if (Model == null || !Model.Any())
+            {
+                <div class="card">
+                    <h3>Nenhum produto em alerta</h3>
+                    <p>O estoque está acima de 3 unidades para todos os produtos.</p>
+                </div>
+            }
+            else
+            {
+                foreach (var produto in Model)
+                {
+                    <div class="card">
+                        <img src="@produto.Imagem" alt="@produto.Nome" />
+                        <h3>@produto.Nome</h3>
+                        <p>Quantidade: @produto.Quantidade</p>
+                        <p class="marca-produto">Atenção: estoque baixo</p>
+                    </div>
+                }
+            }
+        </div>
+
+    </div>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+</body>
+</html>

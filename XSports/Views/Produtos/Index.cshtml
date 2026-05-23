@@ -1,0 +1,359 @@
+﻿@model List<XSports.Models.Produto>
+
+@{
+    ViewData["Title"] = "Produtos";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Ícone -->
+    <link rel="icon" href="/imagens/icons/caixa-de-entrega.png" />
+
+    <!-- Título -->
+    <title>Produtos</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/produtos.css" />
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <!-- LOGO -->
+        <h2>XSports</h2>
+
+        <!-- MENU -->
+        <a href="/Home">
+            <img src="/imagens/icons/pagina-inicial.png" class="icon-menu" />
+            Home
+        </a>
+
+        <a href="/Produtos">
+            <img src="/imagens/icons/caixa-de-entrega.png" class="icon-menu" />
+            Produtos
+        </a>
+
+        <a href="/Movimentacoes">
+            <img src="/imagens/icons/recarregar.png" class="icon-menu" />
+            Movimentações
+        </a>
+
+    </div>
+
+    <!-- CONTEÚDO -->
+
+    <div class="content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div class="topbar-right">
+
+                <!-- NOTIFICAÇÃO -->
+                <a href="/Alertas" class="icon-box">
+                    <img src="/imagens/icons/notificacao.png"
+                         class="icon" />
+                </a>
+
+                <!-- USUÁRIO -->
+                <a href="/Account/GoToProfile" class="icon-box">
+                    <img src="/imagens/icons/usuario.png"
+                         class="icon" />
+                </a>
+
+            </div>
+
+        </div>
+        <!-- TOPO PRODUTOS -->
+        <div class="topo-produtos">
+
+            <!-- HEADER -->
+
+            <div class="header">
+
+                <h1>Estoque</h1>
+
+            </div>
+
+            <!-- BOTÃO -->
+
+            <a href="/Produtos/Create"
+                   class="btn-adicionar">
+
+                + Adicionar Produto
+
+            </a>
+
+        </div>
+
+        <!-- FILTROS -->
+
+        <div class="filtros">
+
+            <!-- FILTRO MARCA -->
+
+            <select id="filtroMarca">
+
+                <option value="">Todas as marcas</option>
+
+                <option value="nike">Nike</option>
+
+                <option value="adidas">Adidas</option>
+
+                <option value="puma">Puma</option>
+
+            </select>
+
+            <!-- FILTRO CATEGORIA -->
+
+            <select id="filtroCategoria">
+
+                <option value="">Todas categorias</option>
+
+                <option value="esportivo">Esportivo</option>
+
+                <option value="casual">Casual</option>
+
+                <option value="corrida">Corrida</option>
+
+                <option value="roupa">Roupa</option>
+
+                <option value="acessórios">Acessórios</option>
+
+            </select>
+
+        </div>
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            @foreach (var item in Model)
+            {
+                <div class="card">
+
+                    <!-- IMAGEM -->
+
+                    <img src="@item.Imagem"
+                         alt="Produto" />
+
+                    <!-- INFORMAÇÕES -->
+
+                    <div class="info-produto">
+
+                        <!-- NOME -->
+
+                        <h3 class="nome-produto">@item.Nome</h3>
+
+                        <!-- MARCA -->
+
+                        <p class="marca-produto">
+
+                            <strong>Marca:</strong>
+
+                            @item.Marca
+
+                        </p>
+
+                        <!-- CATEGORIA -->
+
+                        <p class="categoria-produto">
+
+                            <strong>Categoria:</strong>
+
+                            @item.Categoria
+
+                        </p>
+
+                        <!-- QUANTIDADE -->
+
+                        <p class="quantidade">
+
+                            Quantidade:
+                            @item.Quantidade
+
+                        </p>
+
+                    </div>
+
+                    <!-- BOTÕES -->
+
+                    <div class="botoes">
+
+                        <!-- EDITAR -->
+                        <a href="/Produtos/Edit/@item.IdProduto"
+                               class="btn-editar">
+                            Editar
+                        </a>
+
+                        <!-- EXCLUIR -->
+                        <form method="post"
+                              action="/Produtos/DeleteConfirmed"
+                              style="display:inline">
+
+                            <input type="hidden"
+                                   name="IdProduto"
+                                   value="@item.IdProduto" />
+
+                            <button type="submit"
+                                    class="btn-excluir"
+                                    onclick="return confirm('Tem certeza que deseja excluir este produto?')">
+
+                                Excluir
+
+                            </button>
+
+                        </form>
+
+                    </div>
+                    
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- VLibras -->
+
+    <div vw class="enabled">
+
+        <div vw-access-button class="active"></div>
+
+        <div vw-plugin-wrapper>
+
+            <div class="vw-plugin-top-wrapper"></div>
+
+        </div>
+
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+    <script>
+
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+
+    </script>
+
+    <script>
+
+        // SELECTS
+
+        const filtroMarca =
+        document.getElementById("filtroMarca");
+
+        const filtroCategoria =
+        document.getElementById("filtroCategoria");
+
+        // CARDS
+
+        const cards =
+        document.querySelectorAll(".card");
+
+        // FUNÇÃO FILTRAR
+
+        function filtrarProdutos() {
+
+        // VALORES
+
+        const marcaSelecionada =
+        filtroMarca.value.toLowerCase();
+
+        const categoriaSelecionada =
+        filtroCategoria.value.toLowerCase();
+
+        // LOOP DOS CARDS
+
+        cards.forEach(card => {
+
+        // PEGA MARCA
+
+        const marca =
+        card.querySelector(".marca-produto")
+        .textContent
+        .toLowerCase();
+
+        // PEGA CATEGORIA
+
+        const categoria =
+        card.querySelector(".categoria-produto")
+        .textContent
+        .toLowerCase();
+
+        // VERIFICAÇÕES
+
+        const marcaOk =
+        marcaSelecionada === "" ||
+        marca.includes(marcaSelecionada);
+
+        const categoriaOk =
+        categoriaSelecionada === "" ||
+        categoria.includes(categoriaSelecionada);
+
+        // MOSTRAR / ESCONDER
+
+        if (marcaOk && categoriaOk) {
+
+        card.style.display = "flex";
+
+        }
+        else {
+
+        card.style.display = "none";
+
+        }
+
+        });
+
+        }
+
+        // EVENTOS
+
+        filtroMarca.addEventListener(
+        "change",
+        filtrarProdutos
+        );
+
+        filtroCategoria.addEventListener(
+        "change",
+        filtrarProdutos
+        );
+
+    </script>
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div id="toast" class="toast">
+            @TempData["Sucesso"]
+        </div>
+
+        <script>
+            window.onload = function () {
+
+            const toast =
+            document.getElementById("toast");
+
+            toast.classList.add("show");
+
+            setTimeout(() => {
+            toast.classList.remove("show");
+            }, 3000);
+
+            }
+        </script>
+    }
+
+</body>
+
+</html>

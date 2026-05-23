@@ -1,0 +1,106 @@
+@model List<XSports.Models.Movimentacao>
+
+@{
+    ViewData["Title"] = "Movimentações";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/imagens/icons/pagina-inicial.png" />
+    <title>XSports Movimentações</title>
+    <link rel="stylesheet" href="/css/home.css" />
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>XSports</h2>
+
+        <a href="/Home">
+            <img src="/imagens/icons/pagina-inicial.png" class="icon-menu" />
+            Home
+        </a>
+
+        <a href="/Produtos">
+            <img src="/imagens/icons/caixa-de-entrega.png" class="icon-menu" />
+            Produtos
+        </a>
+
+        <a href="/Movimentacoes">
+            <img src="/imagens/icons/recarregar.png" class="icon-menu" />
+            Movimentações
+        </a>
+
+    </div>
+
+    <!-- CONTEÚDO -->
+    <div class="content">
+
+        <!-- TOPO -->
+        <div class="topbar">
+            <form method="get" class="barra-pesquisa">
+                <input type="text" name="pesquisa" placeholder="Pesquisar movimentos..." />
+                <button type="submit" class="busca">
+                    <img src="/imagens/icons/lupa.png" class="icon" />
+                </button>
+            </form>
+
+            <div class="topbar-right">
+                <a href="/Alertas" class="icon-box">
+                    <img src="/imagens/icons/notificacao.png" class="icon" />
+                </a>
+                <a href="/Account/GoToProfile" class="icon-box">
+                    <img src="/imagens/icons/usuario.png" class="icon" />
+                </a>
+            </div>
+        </div>
+
+        <div class="header">
+            <h1>Últimas 10 Movimentações</h1>
+        </div>
+
+        <div class="header-actions">
+            <a href="/Movimentacoes/Create" class="busca busca-medio">
+                Registrar movimentação
+            </a>
+        </div>
+
+        <div class="cards">
+            @if (Model == null || !Model.Any())
+            {
+                <div class="card">
+                    <h3>Nenhuma movimentação encontrada</h3>
+                </div>
+            }
+            else
+            {
+                foreach (var m in Model)
+                {
+                    <div class="card">
+                        <h3>@m.Tipo</h3>
+                        <p>Quantidade: @m.Quantidade</p>
+                        <p>Data: @m.DataMovimentacao.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                }
+            }
+        </div>
+
+    </div>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+</body>
+</html>

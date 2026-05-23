@@ -1,0 +1,134 @@
+﻿@model List<XSports.Models.Produto>
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Ícone -->
+    <link rel="icon" href="/imagens/icons/pagina-inicial.png" />
+
+    <!-- Título -->
+    <title>XSports Home</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/home.css" />
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <!-- LOGO -->
+        <h2>XSports</h2>
+
+        <!-- MENU -->
+        <a href="/Home">
+            <img src="/imagens/icons/pagina-inicial.png" class="icon-menu" />
+            Home
+        </a>
+
+        <a href="/Produtos">
+            <img src="/imagens/icons/caixa-de-entrega.png" class="icon-menu" />
+            Produtos
+        </a>
+
+        <a href="/Movimentacoes">
+            <img src="/imagens/icons/recarregar.png" class="icon-menu" />
+            Movimentações
+        </a>
+
+    </div>
+
+    <!-- CONTEÚDO -->
+    <div class="content">
+
+        <!-- TOPO -->
+        <div class="topbar">
+
+            <!-- PESQUISA -->
+            <form method="get" class="barra-pesquisa">
+
+                <input type="text"
+                       name="pesquisa"
+                       placeholder="Pesquisar produtos..." />
+
+                <button type="submit" class="busca">
+                    <img src="/imagens/icons/lupa.png" class="icon" />
+                </button>
+            </form>
+
+            <!-- ÍCONES -->
+            <div class="topbar-right">
+
+                <!-- NOTIFICAÇÃO -->
+                <a href="/Alertas" class="icon-box">
+                    <img src="/imagens/icons/notificacao.png" class="icon" />
+                </a>
+
+                <!-- USUÁRIO -->
+                <a href="/Account/GoToProfile" class="icon-box">
+                    <img src="/imagens/icons/usuario.png" class="icon" />
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- TÍTULO -->
+        <div class="header">
+
+            <h1>Exibição de Produtos</h1>
+
+        </div>
+
+        <!-- CARDS -->
+        <div class="cards">
+
+            @foreach (var item in Model)
+            {
+                <div class="card">
+
+                    <!-- IMAGEM -->
+                    <img src="@item.Imagem" alt="Produto" />
+
+                    <!-- NOME -->
+                    <h3>@item.Nome</h3>
+
+                    <!-- QUANTIDADE -->
+                    <p>Quantidade: @item.Quantidade</p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+  
+    <div vw class="enabled">
+
+        <div vw-access-button class="active"></div>
+
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+@model XSports.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    ViewData["HideNav"] = true; /* Esconde a lista de navegação do layout nesta página */
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+}
+
+<!-- PÁGINA DE LOGIN -->
+<!-- Estrutura principal da página de login: card centralizado com formulário -->
+<div class="login-page">
+    <div class="login-card">
+        <!-- CABEÇALHO DO CARD -->
+        <div class="login-header">
+            <h1>Login</h1>
+            <p>Entre com seu e-mail e senha para acessar o sistema.</p>
+        </div>
+
+        <!-- FORMULÁRIO DE AUTENTICAÇÃO -->
+        <form asp-action="Login" method="post">
+            <!-- RESUMO DE VALIDAÇÃO: mostra erros gerais do model -->
+            <div asp-validation-summary="All" class="login-validation text-danger"></div>
+
+            <!-- CAMPO E-MAIL -->
+            <div class="login-field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <!-- CAMPO SENHA -->
+            <div class="login-field">
+                <label asp-for="Senha"></label>
+                <input asp-for="Senha" type="password" />
+                <span asp-validation-for="Senha"></span>
+            </div>
+
+            <!-- CHECKBOX LEMBRAR-ME -->
+            <div class="login-remember">
+                <input asp-for="LembrarMe" class="form-check-input" />
+                <label asp-for="LembrarMe" class="form-check-label"></label>
+            </div>
+
+            <!-- BOTÃO ENTRAR -->
+            <button type="submit" class="login-button">Entrar</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+}
